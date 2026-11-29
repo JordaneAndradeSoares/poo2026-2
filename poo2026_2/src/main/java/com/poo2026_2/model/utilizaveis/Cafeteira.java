@@ -1,6 +1,7 @@
 package com.poo2026_2.model.utilizaveis;
 
 import com.poo2026_2.model.Entidade;
+import com.poo2026_2.model.Instalavel;
 
 /**
  * Representa uma cafeteira responsável por produzir cafés.
@@ -10,22 +11,27 @@ import com.poo2026_2.model.Entidade;
  *
  * @author Rafael
  */
-public class Cafeteira extends Entidade {
+public class Cafeteira extends Entidade implements Instalavel {
 
     private static final int CUSTO_CAFE_PADRAO = 50;
+    private static final double TEMPO_DE_RECARGA = 8;
+
+    /** Segundos que a cafeteira leva para chegar ao estagio final (frame 12); a gota sai nesse instante. */
+    public static final double SEGUNDOS_ATE_O_ESTAGIO_FINAL = 24.0;
+
     private int custoCafe;
     private int cafePorCiclo;
+
     private double intervaloProducao;
     private double tempoUltimaProducao;
-    private double raioProducao;
 
-    public Cafeteira(int vida, int linha, int coluna, int cafePorCiclo,
-            double intervaloProducao, double raioProducao) {
-        this(vida, linha, coluna, cafePorCiclo, intervaloProducao, raioProducao, CUSTO_CAFE_PADRAO);
+    public Cafeteira(int vida, int linha, int coluna, int cafePorCiclo, double intervaloProducao) {
+        
+        this(vida, linha, coluna, cafePorCiclo, intervaloProducao, TEMPO_DE_RECARGA, CUSTO_CAFE_PADRAO);
     }
 
-    public Cafeteira(int vida, int linha, int coluna, int cafePorCiclo,
-            double intervaloProducao, double raioProducao, int custoCafe) {
+    public Cafeteira(int vida, int linha, int coluna, int cafePorCiclo, double intervaloProducao, double tempoDeRecarga, int custoCafe) {
+
         super(vida, linha, coluna);
 
         if (cafePorCiclo <= 0) {
@@ -36,8 +42,8 @@ public class Cafeteira extends Entidade {
             throw new IllegalArgumentException("O intervalo de producao tem que ser positivo e finito.");
         }
 
-        if (raioProducao <= 0 || !Double.isFinite(raioProducao)) {
-            throw new IllegalArgumentException("O raio de producao tem que ser positivo e finito.");
+        if (tempoDeRecarga <= 0 || !Double.isFinite(tempoDeRecarga)) {
+            throw new IllegalArgumentException("O tempo de recarga tem que ser positivo e finito.");
         }
 
         if (custoCafe < 0) {
@@ -46,33 +52,28 @@ public class Cafeteira extends Entidade {
 
         this.cafePorCiclo = cafePorCiclo;
         this.intervaloProducao = intervaloProducao;
-        this.raioProducao = raioProducao;
         this.tempoUltimaProducao = 0.0;
         this.custoCafe = custoCafe;
     }
 
     public int getCustoCafe() {
-        return custoCafe;
+        return this.custoCafe;
     }
 
     public int getCafePorCiclo() {
-        return cafePorCiclo;
+        return this.cafePorCiclo;
+    }
+
+    public double getTempoDeRecarga() {
+        return this.TEMPO_DE_RECARGA;
     }
 
     public double getIntervaloProducao() {
-        return intervaloProducao;
+        return this.intervaloProducao;
     }
 
     public double getTempoUltimaProducao() {
-        return tempoUltimaProducao;
-    }
-
-    public double getRaioProducao() {
-        return raioProducao;
-    }
-
-    public void setRaioProducao(double raioProducao) {
-        this.raioProducao = raioProducao;
+        return this.tempoUltimaProducao;
     }
 
     /**
@@ -99,7 +100,9 @@ public class Cafeteira extends Entidade {
      *
      * @return novo café produzido pela cafeteira
      */
+
     public Cafe produzirCafe() {
-        return new Cafe(cafePorCiclo, 0.0, 0.0, 10.0);
+
+        return new Cafe(cafePorCiclo, 0.0, 0.0, 8.0);
     }
 }

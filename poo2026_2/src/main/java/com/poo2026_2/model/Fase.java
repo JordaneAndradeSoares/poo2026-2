@@ -2,6 +2,9 @@ package com.poo2026_2.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import com.poo2026_2.controller.SelecaoNivelController;
+
 import java.util.Collections;
 
 public class Fase {
@@ -9,10 +12,19 @@ public class Fase {
     private int numero;
     private String nome;
     private int cafeInicial;
-    private List<Onda> ondas;
-    private int indiceOndaAtual;
+    private Cronograma cronograma;
+    private boolean semCarrinhos;
 
     private List<Class<? extends Professor>> professorDisponiveis;
+    
+    // =================================================================
+
+    /** Monta a fase escolhida na tela de selecao, lendo o niveis.json. */
+    public static Fase criarFaseSelecionada() {
+        return CatalogoNiveis.obter(SelecaoNivelController.faseSelecionada).criarFase();
+    }
+
+    // =================================================================
 
     public Fase(int numero, String nome, int cafeInicial) {
         if (numero <= 0) {
@@ -29,9 +41,7 @@ public class Fase {
         this.nome = nome;
         this.cafeInicial = cafeInicial;
         
-        ondas = new ArrayList<>();
         professorDisponiveis = new ArrayList<>();
-        indiceOndaAtual = 0;
     }
 
     public int getNumero() {
@@ -46,19 +56,28 @@ public class Fase {
         return cafeInicial;
     }
 
-    public List<Onda> getOndas() {
-        return Collections.unmodifiableList(new ArrayList<>(ondas));
-    }
-
-    public void adicionarOnda(Onda onda) {
-        if (onda == null) {
-            throw new IllegalArgumentException("A onda nao pode ser nula.");
+    /** A linha do tempo da fase: quando nasce cada zumbi. */
+    public Cronograma getCronograma() {
+        if (cronograma == null) {
+            throw new IllegalStateException("A fase " + numero + " ainda nao tem cronograma.");
         }
-        ondas.add(onda);
+        return cronograma;
     }
 
-    public void removerOnda(Onda onda) {
-        ondas.remove(onda);
+    public void setCronograma(Cronograma cronograma) {
+        if (cronograma == null) {
+            throw new IllegalArgumentException("O cronograma nao pode ser nulo.");
+        }
+        this.cronograma = cronograma;
+    }
+
+    /** true = a fase nao tem carrinhos: zumbi que chega na porta e derrota na hora. */
+    public boolean isSemCarrinhos() {
+        return semCarrinhos;
+    }
+
+    public void setSemCarrinhos(boolean semCarrinhos) {
+        this.semCarrinhos = semCarrinhos;
     }
 
     public List<Class<? extends Professor>> getProfessorDisponiveis() {
@@ -81,32 +100,14 @@ public class Fase {
         professorDisponiveis.remove(professor);
     }
 
-    public Onda getOndaAtual() {
-        while (indiceOndaAtual < ondas.size() && ondas.get(indiceOndaAtual).estaConcluida()) {
-            indiceOndaAtual++;
-        }
-
-        if (indiceOndaAtual >= ondas.size()) {
-            return null;
-        }
-
-        return ondas.get(indiceOndaAtual);
-    }
-
+    /** A fase acaba quando o ultimo zumbi ja nasceu (e o jogador derrotou todos). */
     public boolean estaConcluida() {
-
-        if (ondas.isEmpty()) {
-            return false;
-        }
-
-        return getOndaAtual() == null;
+        return cronograma != null && cronograma.estaConcluido();
     }
 
     public void reiniciar() {
-        indiceOndaAtual = 0;
-
-        for (Onda onda : ondas) {
-            onda.reiniciar();
+        if (cronograma != null) {
+            cronograma.reiniciar();
         }
     }
 }
