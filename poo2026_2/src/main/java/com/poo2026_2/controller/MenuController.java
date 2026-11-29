@@ -60,12 +60,6 @@ public class MenuController implements ControladorTela {
 
     private static final String JOGO = "/images/game/personagens/";
 
-    /**
-     * Quantos frames de cada personagem do menu. Frames que faltarem sao
-     * ignorados.
-     */
-    private static final int QUANTIDADE_FRAMES = 12;
-
     private static final List<PersonagemMenu> PERSONAGENS = List.of(
             new PersonagemMenu("professora", 29, 475, 350, 480, JOGO + "professores/thais/thais%d.png", 12),
             new PersonagemMenu("professor", 348, 475, 400, 500, JOGO + "professores/daniel/daniel%d.png", 12),

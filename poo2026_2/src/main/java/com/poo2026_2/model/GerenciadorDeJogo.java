@@ -54,40 +54,6 @@ public class GerenciadorDeJogo {
         return tempestade.estaAtiva();
     }
 
-    // ===================== ZUMBIS E TIROS =====================
-
-    /**
-     * Zumbis em campo (lista viva: quem remove um zumbi morto mexe nela direto).
-     */
-    public List<Zumbi> getZumbis() {
-        return zumbis;
-    }
-
-    /**
-     * Tiros em campo (lista viva: quem remove um tiro inativo mexe nela direto).
-     */
-    public List<Tiro> getTiros() {
-        return tiros;
-    }
-
-    public void adicionarZumbi(Zumbi zumbi) {
-        if (zumbi != null) {
-            zumbis.add(zumbi);
-        }
-    }
-
-    public void adicionarTiro(Tiro tiro) {
-        if (tiro != null) {
-            tiros.add(tiro);
-        }
-    }
-
-    /** Tira da partida os zumbis mortos e os tiros que já acertaram ou saíram. */
-    public void limparInativos() {
-        zumbis.removeIf(z -> !z.estaVivo());
-        tiros.removeIf(t -> !t.isAtivo());
-    }
-
     // ===================== CAFÉ =====================
 
     public int getCafe() {

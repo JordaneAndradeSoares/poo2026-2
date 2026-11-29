@@ -1,6 +1,5 @@
 package com.poo2026_2.model.utilizaveis;
 
-import com.poo2026_2.audio.AudioManager;
 import com.poo2026_2.model.Professor;
 
 /**

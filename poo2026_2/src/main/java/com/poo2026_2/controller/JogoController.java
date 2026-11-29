@@ -403,8 +403,6 @@ public class JogoController implements ControladorTela, Initializable {
     private Button btnVoltarResultado;
     private Timeline digitacao;
 
-    private static final int TOTAL_FASES = 8;
-
     /**
      * Velocidade do jogo (1, 1.25, 1.5 ou 2). E estatica para valer tambem na
      * proxima fase e no "tentar de novo".
@@ -1751,28 +1749,6 @@ public class JogoController implements ControladorTela, Initializable {
     private static RadialGradient gradienteDeFogo(Color centro, Color borda) {
         return new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
                 new Stop(0, centro), new Stop(1, borda));
-    }
-
-    /**
-     * Bola de fogo de 60x40 px: rastro atras, corpo laranja e miolo amarelo
-     * (anda para a direita).
-     */
-    private Group criarBolaDeFogo() {
-        Rectangle caixa = new Rectangle(0, 0, 60, 40); // fixa o tamanho do grupo
-        caixa.setFill(Color.TRANSPARENT);
-
-        Ellipse rastro = new Ellipse(18, 20, 18, 9);
-        rastro.setFill(gradienteDeFogo(Color.rgb(255, 110, 0, 0.85), Color.rgb(200, 30, 0, 0)));
-
-        Ellipse corpo = new Ellipse(38, 20, 20, 16);
-        corpo.setFill(gradienteDeFogo(Color.rgb(255, 150, 20, 1), Color.rgb(220, 40, 0, 0)));
-
-        Ellipse miolo = new Ellipse(42, 20, 10, 8);
-        miolo.setFill(gradienteDeFogo(Color.rgb(255, 250, 190, 1), Color.rgb(255, 190, 40, 0)));
-
-        Group fogo = new Group(caixa, rastro, corpo, miolo);
-        fogo.setMouseTransparent(true);
-        return fogo;
     }
 
     /**

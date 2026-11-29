@@ -177,21 +177,6 @@ public final class LinhaDoTempo extends Pane {
 
     // ===================== textos =====================
 
-    private String textoDaOnda() {
-        if (cronograma.estaConcluido()) {
-            return "Todos os zumbis chegaram!";
-        }
-        if (!cronograma.temOndas()) {
-            return "Sem ondas: zumbis sem parar";
-        }
-        int indice = cronograma.getIndiceDaOndaAtual();
-        if (indice < 0) {
-            return "Preparem-se... " + (int) Math.ceil(cronograma.getSegundosAteOPrimeiro()) + "s";
-        }
-        Onda onda = cronograma.getOndas().get(indice);
-        return onda.getNome() + " (" + (indice + 1) + "/" + cronograma.getOndas().size() + ")";
-    }
-
     private static String rotulo(double velocidade) {
         return (velocidade == Math.rint(velocidade)
                 ? String.valueOf((int) velocidade)
