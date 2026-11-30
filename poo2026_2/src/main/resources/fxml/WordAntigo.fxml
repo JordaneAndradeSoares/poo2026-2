@@ -8,7 +8,7 @@
 
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.poo2026_2.controller.WordAntigoController"
-           fx:id="root" styleClass="word-root">
+           fx:id="root" focusTraversable="true" styleClass="word-root">
     <stylesheets><URL value="@/styles/wordantigo.css"/></stylesheets>
     <BorderPane maxWidth="1250" maxHeight="950" styleClass="word-window">
         <top>
@@ -110,7 +110,7 @@
                             <VBox fx:id="paginaCapa" styleClass="paper,document-page" alignment="TOP_CENTER" spacing="13" minWidth="595" prefWidth="794" maxWidth="794" minHeight="1050" prefHeight="1122">
                                 <ImageView fitWidth="195" fitHeight="145" preserveRatio="true"><image><Image url="@../images/documento/logo_ufv.png"/></image></ImageView>
                                 <Label text="UNIVERSIDADE FEDERAL DE VIÇOSA · CAMPUS FLORESTAL" styleClass="cover-heading"/>
-                                <Label text="CIÊNCIA DA COMPUTAÇÃO - BANCO DE DADOS" styleClass="cover-heading"/>
+                                <Label text="CIÊNCIA DA COMPUTAÇÃO" styleClass="cover-heading"/>
                                 <Region prefHeight="95"/>
                                 <Label text="CCF 313 - PROGRAMAÇÃO ORIENTADA A OBJETOS" styleClass="cover-heading"/>
                                 <Label text="TP1" styleClass="cover-title"/>
@@ -131,105 +131,68 @@
                                 <Label text="2" maxWidth="Infinity" alignment="CENTER_RIGHT" styleClass="page-number"/>
                                 <Label text="17 de Novembro de 2026" styleClass="document-date"/>
                                 <Region prefHeight="16"/>
-
-                                <!-- Rafael -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="160" preserveRatio="true">
-                                        <image><Image url="@../images/documento/rafael.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Rafael de Matos Silva" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoRafael"
-                                                  text="Fez o tabuleiro e as cafeteiras, ou seja, é o único que entende de café e de célula ao mesmo tempo. Mesmo assim ninguém sabe o que ele fez de diferente do resto."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
-
-                                <!-- Gean -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="160" preserveRatio="true">
-                                        <image><Image url="@../images/documento/gean.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Gean Augusto Lino de Oliveira" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoGean"
-                                                  text="Fez a música do jogo e ainda acha que a parte que ele fez é a melhor. Aparece só pra mandar áudio de 4 minutos no grupo."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
-
-                                <!-- Thomaz -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="160" preserveRatio="true">
-                                        <image><Image url="@../images/documento/thomaz.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Thomaz Augusto Araújo Silva" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoThomaz"
-                                                  text="Opinou no projeto inteiro e faz questão de aumentar a dificuldade. Se o grupo ganhar total, é por causa do Luiz; se perder é culpa dele."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
-
-                                <!-- Passur -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="200" preserveRatio="true">
-                                        <image><Image url="@../images/documento/passu.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Passur Caio Lélis Alves" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoPassur"
-                                                  text="Foi de arrasta no grupo e a contribuição principal foi estar presente nas reuniões. Quando perguntam o que ele fez, responde &quot;dei apoio moral&quot;."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/rafael.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Rafael de Matos Silva" wrapText="true" styleClass="person-name"/>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/gean.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Gean Augusto Lino de Oliveira" wrapText="true" styleClass="person-name"/>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/thomaz.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Thomaz Augusto Araújo Silva" wrapText="true" styleClass="person-name"/>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/passu.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Passur Caio Lélis Alves" wrapText="true" styleClass="person-name"/>
+</HBox>
                             </VBox>
 
                             <!-- ===================== PÁGINA 3: INTEGRANTES (2/2) ===================== -->
                             <VBox fx:id="paginaIntegrantes2" styleClass="paper,document-page" spacing="19" minWidth="595" prefWidth="794" maxWidth="794" minHeight="1050" prefHeight="1122">
                                 <Label text="3" maxWidth="Infinity" alignment="CENTER_RIGHT" styleClass="page-number"/>
-
-                                <!-- Mateus -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="160" preserveRatio="true">
-                                        <image><Image url="@../images/documento/mateus.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Mateus Henrique Machado Braz" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoMateus"
-                                                  text="Fez a música com o Gean e dividem o crédito igual, mesmo um tendo feito bem mais. Ainda não admitiu quem foi."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
-
-                                <!-- Jordane -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="160" preserveRatio="true">
-                                        <image><Image url="@../images/documento/jordane.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Jordane Andrade Soares" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoJordane"
-                                                  text="Fez a tela de derrota tão bem que parece que ela tem experiência pessoal no assunto. A tela de vitória a gente achou que ele nem ia terminar."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
-
-                                <!-- Luiz -->
-                                <HBox alignment="TOP_LEFT" spacing="18" styleClass="person-row">
-                                    <ImageView fitWidth="125" fitHeight="160" preserveRatio="true">
-                                        <image><Image url="@../images/documento/luiz.png"/></image>
-                                    </ImageView>
-                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
-                                        <Label text="Luiz Henrique Laudares" wrapText="true" styleClass="person-name"/>
-                                        <TextArea fx:id="descricaoLuiz"
-                                                  text="Balanceou o jogo com tanto carinho que a fase 7 só é possível se você já tiver perdido umas 20 vezes. A frase dele é &quot;tá fácil, vocês que são ruins&quot;."
-                                                  wrapText="true" prefHeight="110" styleClass="person-description"/>
-                                    </VBox>
-                                </HBox>
-
-                                <Label text="Anotações" styleClass="document-date"/>
-                                <TextArea fx:id="editor" wrapText="true" prefHeight="160" styleClass="document-editor,notes-editor" promptText="Escreva suas anotações aqui..."/>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/mateus.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Mateus Henrique Machado Braz" wrapText="true" styleClass="person-name"/>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/jordane.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Jordane Andrade Soares" wrapText="true" styleClass="person-name"/>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="24" styleClass="person-row">
+    <StackPane minWidth="150" prefWidth="150" maxWidth="150" minHeight="160" prefHeight="160">
+        <ImageView fitWidth="145" fitHeight="160" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/documento/luiz.png"/></image>
+        </ImageView>
+    </StackPane>
+    <Label text="Luiz Henrique Laudares" wrapText="true" styleClass="person-name"/>
+</HBox>
+                                <TextArea fx:id="editor" visible="false" managed="false"/>
                             </VBox>
                         </VBox>
                     </content>

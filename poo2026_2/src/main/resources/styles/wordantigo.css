@@ -1,3 +1,6 @@
+
+    
+  
 .word-root { -fx-background-color: #30343a; -fx-padding: 16; -fx-font-family: "Tahoma", "Arial"; -fx-font-size: 11px; }
 .word-window { -fx-background-color: #d4d0c8; -fx-border-color: #f9f9f9 #565656 #565656 #f9f9f9; -fx-border-width: 2; -fx-effect: dropshadow(gaussian, rgba(0,0,0,.55), 18, 0, 0, 7); }
 .title-bar { -fx-background-color: linear-gradient(to right, #17356d, #4375b5); -fx-padding: 3 4 3 5; -fx-min-height: 29; }
@@ -40,7 +43,7 @@
 .cover-name { -fx-font-family: "Times New Roman"; -fx-font-size: 17px; -fx-text-fill: black; }
 .document-date, .person-name { -fx-font-family: "Times New Roman"; -fx-font-size: 17px; -fx-text-fill: black; }
 .page-number { -fx-font-family: "Times New Roman"; -fx-font-size: 14px; }
-.person-row { -fx-min-height: 148px; -fx-alignment: top-left; }
-.person-description { -fx-font-family: "Times New Roman"; -fx-font-size: 15px; -fx-background-color: transparent; -fx-border-width: 0; -fx-padding: 0; }
-.person-description .content { -fx-background-color: white; -fx-padding: 0; }
-.notes-editor { -fx-min-height: 140px; -fx-pref-height: 160px; }
+.person-row { -fx-min-height: 160px; -fx-alignment: center-left; }
+
+.person-name { -fx-font-weight: bold; -fx-font-size: 19px; }
+

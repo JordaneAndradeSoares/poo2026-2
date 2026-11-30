@@ -22,7 +22,7 @@ import java.time.format.DateTimeFormatter;
 /** Editor clássico integrado ao GerenciadorDeTelas do jogo. */
 public class WordAntigoController implements ControladorTela {
     @FXML private StackPane root;
-    @FXML private TextArea editor, descricaoRafael;
+    @FXML private TextArea editor;
     @FXML private VBox paginaCapa, paginaIntegrantes1, paginaIntegrantes2;
     @FXML private ComboBox<String> estilo;
     @FXML private ComboBox<String> fonte;
@@ -67,7 +67,7 @@ public class WordAntigoController implements ControladorTela {
                 novo();
             }
         });
-        Platform.runLater(editor::requestFocus);
+        Platform.runLater(root::requestFocus);
     }
 
     @FXML private void voltar() {
@@ -92,7 +92,6 @@ public class WordAntigoController implements ControladorTela {
 
     @FXML private void novo() {
         editor.clear();
-        descricaoRafael.clear();
         arquivoAtual = null;
         statusArquivo.setText("Documento1");
     }
@@ -150,15 +149,15 @@ public class WordAntigoController implements ControladorTela {
             + "CCF 313 - PROGRAMAÇÃO ORIENTADA A OBJETOS\nTP1\n\n"
             + "Mateus Henrique Machado Braz - [6594]\n"
             + "Gean Augusto Lino de Oliveira - [6578]\n"
-            + "Thomaz Augusto Araujo Silva - [6577]\n"
+            + "Thomaz Augusto Araújo Silva - [6577]\n"
             + "Jordane Andrade Soares - [5106]\n"
             + "Luiz Henrique Laudares - [6596]\n"
-            + "Rafael de Matos Silva - [6575]\npassu\nFlorestal - MG\n\n"
+            + "Rafael de Matos Silva - [6575]\nPassur Caio Lélis Alves - [6590]\nFlorestal - MG\n\n"
             + "17 de Novembro de 2026\nRafael de Matos Silva\n"
-            + descricaoRafael.getText() + "\nGean Augusto Lino de Oliveira\n"
-            + "Thomaz Augusto Araujo Silva\nPassu alves\n\n"
+            + "Gean Augusto Lino de Oliveira\n"
+            + "Thomaz Augusto Araújo Silva\nPassur Caio Lélis Alves\n\n"
             + "Mateus Henrique Machado Braz\nJordane Andrade Soares\n"
-            + "Luiz Henrique Laudares\n\nAnotações\n" + editor.getText();
+            + "Luiz Henrique Laudares\n";
     }
 
     @FXML private void desfazer() { editor.undo(); }
