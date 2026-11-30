@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Terminal da fase final (fase 8): tela preta, texto verde. O controller
+    digita a pergunta e libera o campo; so "Sim" leva para a fase.
+-->
+<StackPane fx:id="root" styleClass="terminal-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.poo2026_2.controller.UltimaFaseController">
+
+    <stylesheets>
+        <URL value="@../styles/ultimafase.css" />
+    </stylesheets>
+
+    <VBox spacing="14.0" alignment="TOP_LEFT" StackPane.alignment="TOP_LEFT">
+        <Label fx:id="lblTerminal" styleClass="terminal-texto" wrapText="true" />
+        <HBox fx:id="linhaEntrada" spacing="10.0" alignment="CENTER_LEFT" visible="false" managed="false">
+            <Label styleClass="terminal-texto" text="&gt;" />
+            <TextField fx:id="campoEntrada" styleClass="terminal-campo" HBox.hgrow="ALWAYS" />
+        </HBox>
+    </VBox>
+
+</StackPane>

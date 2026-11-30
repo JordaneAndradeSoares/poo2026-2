@@ -1,0 +1,27 @@
+/* ===== Terminal da fase final ===== */
+
+.terminal-root {
+    -fx-background-color: #000000;
+    -fx-padding: 70 90 70 90;
+}
+
+.terminal-texto {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 30px;
+    -fx-text-fill: #33ff33;
+}
+
+.terminal-campo,
+.terminal-campo:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 30px;
+    -fx-text-fill: #33ff33;
+    -fx-highlight-fill: #33ff33;
+    -fx-highlight-text-fill: #000000;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

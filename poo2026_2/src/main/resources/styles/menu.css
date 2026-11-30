@@ -1,0 +1,31 @@
+/* ===== Paleta do menu (tirada do mockup) ===== */
+.menu-root {
+    -fx-background-color: #1c2429;
+}
+
+.menu-btn {
+    -fx-background-color: #f5f5f5;
+    -fx-background-radius: 25;
+    -fx-border-color: #4a2c1a;
+    -fx-border-width: 8;
+    -fx-border-radius: 22;
+    -fx-text-fill: #4a2c1a;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #f4a23a;
+}
+
+.menu-btn:pressed {
+    -fx-background-color: #dd8a22;
+    -fx-translate-y: 3;
+}
+
+.menu-btn:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
