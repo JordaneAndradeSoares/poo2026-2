@@ -10,7 +10,7 @@ public class Formando extends Zumbi {
 
     public static final int VIDA = 5000;
     public static final int DANO = 2000;
-    public static final double RESISTENCIA_A_EFEITOS = 0.25;
+    public static final double RESISTENCIA_A_EFEITOS = 0.45;
 
     public Formando(int linha) {
         super(VIDA, linha, VELOCIDADE_PADRAO, DANO);

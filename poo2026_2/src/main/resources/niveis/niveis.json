@@ -618,7 +618,7 @@
     {
   "numero": 8,
   "nome": "A defesa de tese",
-  "cafeInicial": 150,
+  "cafeInicial": 250,
   "semCarrinhos": true,
   "temOndas": true,
   "ondas": [

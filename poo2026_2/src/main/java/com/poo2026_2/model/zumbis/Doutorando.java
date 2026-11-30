@@ -14,8 +14,8 @@ import java.util.Random;
 public class Doutorando extends Zumbi {
 
     // ---- ajuste fino ----
-    public static final int VIDA = 20000;
-    public static final double VELOCIDADE = 0.07;     // colunas por segundo
+    public static final int VIDA = 22000;
+    public static final double VELOCIDADE = 0.10;     // colunas por segundo
     private static final int TAMANHO = 3;
     private static final int LINHAS_PADRAO = 5;
 
@@ -45,7 +45,7 @@ public class Doutorando extends Zumbi {
         setImuneLentidao(true);
         setImuneParalisia(true);
         setImuneEmpurrao(true); // o boop do professor nao move o chefe
-        // setImuneQueimadura(true); // descomente se a queimadura da Glaucia tambem nao deve pegar
+        setImuneQueimadura(true);
     }
 
     /** Linha do centro valida: o corpo (3 linhas) tem que caber no tabuleiro. */
