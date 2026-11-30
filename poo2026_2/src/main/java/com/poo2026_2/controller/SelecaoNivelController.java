@@ -258,6 +258,8 @@ public class SelecaoNivelController implements ControladorTela {
 
         faseSelecionada = n;
 
+        AudioManager.pararMusica(); // para a musica do menu ao entrar na fase
+
         // Vai direto para o jogo; o Jogo le a fase escolhida (faseSelecionada).
         gerenciadorDeTelas.mudarTela("Jogo.fxml");
     }

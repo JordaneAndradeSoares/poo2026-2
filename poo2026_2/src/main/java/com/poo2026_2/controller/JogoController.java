@@ -20,6 +20,7 @@ import com.poo2026_2.model.ConfiguracoesJogo;
 import com.poo2026_2.model.Cronograma;
 import com.poo2026_2.model.Fase;
 import com.poo2026_2.model.GerenciadorDeJogo;
+import com.poo2026_2.model.Onda;
 import com.poo2026_2.model.Professor;
 import com.poo2026_2.model.SorteadorDeFileira;
 import com.poo2026_2.model.Progressao;
@@ -294,6 +295,7 @@ public class JogoController implements ControladorTela, Initializable {
     private final boolean[] portaAberta = new boolean[LINHAS];
     private Image imagemPortaFechada;
     private Image imagemPortaAberta;
+    private boolean musicaCortadaPelaPorta;
 
     // ---- demissao (contrato) ----
     private static final String IMG_CONTRATO = "/images/game/itens/contrato.png";
@@ -843,12 +845,16 @@ public class JogoController implements ControladorTela, Initializable {
         }
         for (int l = 0; l < LINHAS; l++) {
             if (perto[l] == portaAberta[l]) {
-                continue;
+                continue; // nada mudou nesta porta
             }
             portaAberta[l] = perto[l];
             portas[l].setImage(perto[l] ? imagemPortaAberta : imagemPortaFechada);
-            if (perto[l] && getClass().getResource(SOM_PORTA) != null) {
-                AudioManager.tocarEfeito(SOM_PORTA);
+            if (perto[l]) { // so na hora que abre
+                if (getClass().getResource(SOM_PORTA) != null) {
+                    AudioManager.tocarEfeito(SOM_PORTA);
+                }
+                musicaCortadaPelaPorta = true;
+                AudioManager.pararMusica();
             }
         }
     }
@@ -1397,7 +1403,29 @@ public class JogoController implements ControladorTela, Initializable {
                 atualizar(dt);
             }
         };
+        AudioManager.tocarMusica(AudioManager.caminhoMusicaDaFase(
+                gerenciador.getFase().getNumero(), 'A'));
         relogio.start();
+    }
+
+    private void atualizarMusica() {
+        if (musicaCortadaPelaPorta)
+            return;
+        Fase fase = gerenciador.getFase();
+        List<Onda> ondas = fase.getCronograma().getOndas();
+        int i = fase.getCronograma().getIndiceDaOndaAtual();
+        if (ondas.isEmpty() || i < 0)
+            return;
+
+        double progresso = (double) i / Math.max(1, ondas.size() - 1);
+        char parte = 'A';
+        if (progresso >= 0.34 || ondas.get(i).isGrande())
+            parte = 'B';
+        if (progresso >= 0.75)
+            parte = 'C';
+
+        AudioManager.trocarMusicaNoFimDoLoop(
+                AudioManager.caminhoMusicaDaFase(fase.getNumero(), parte));
     }
 
     private void atualizar(double dt) {
@@ -1407,6 +1435,7 @@ public class JogoController implements ControladorTela, Initializable {
         gerenciador.avancarTempestade(dt);
         atualizarFundo();
         gerarZumbis(dt);
+        atualizarMusica();
         gerarGotaDoCeu(dt);
         verificarColetaDeGotas();
         atualizarProfessores(dt);
@@ -2400,6 +2429,7 @@ public class JogoController implements ControladorTela, Initializable {
         }
         partidaEncerrada = true;
         relogio.stop();
+        AudioManager.pararMusica();
         pararSomLaser();
         lasers.values().forEach(LaserFabricio::esconder);
         desselecionar();
@@ -2430,6 +2460,7 @@ public class JogoController implements ControladorTela, Initializable {
         if (animacaoIntro != null) {
             animacaoIntro.stop();
         }
+        AudioManager.pararMusica();
         pararSomLaser();
         gotasEmCampo.clear();
         animacoes.forEach(Animation::stop);
@@ -2540,6 +2571,7 @@ public class JogoController implements ControladorTela, Initializable {
         pausado = true;
         relogio.stop();
         pararSomLaser();
+        AudioManager.pausarMusica();
 
         List<Animation> todas = new ArrayList<>(animacoes);
         animacoesDaEntidade.values().forEach(todas::addAll);
@@ -2567,6 +2599,7 @@ public class JogoController implements ControladorTela, Initializable {
         ultimoTick = 0; // evita um salto de tempo no primeiro quadro
         pausado = false;
         relogio.start();
+        AudioManager.retomarMusica();
         atualizarIconePausa();
     }
 
@@ -2651,12 +2684,15 @@ public class JogoController implements ControladorTela, Initializable {
         someFundo.setToValue(0);
         someFundo.setOnFinished(e -> palco.getChildren().remove(camadaIntro));
 
+        AudioManager.pararMusica(); // garante silencio (retry/proxima fase tambem passam por aqui)
+
         if (soContagem) {
             animacaoIntro = new SequentialTransition(
                     tres, dois, um, programar, someFundo);
         } else {
             animacaoIntro = new SequentialTransition(
                     entra, le, sai, dramatica, tres, dois, um, programar, someFundo);
+            AudioManager.tocarEfeito("/audio/sus.mp3"); // junto com "Impeca os alunos..."
         }
         animacaoIntro.play();
     }

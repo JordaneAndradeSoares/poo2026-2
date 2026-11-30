@@ -77,11 +77,55 @@ public final class AudioManager {
         tocarMusica(MUSICA_MENU);
     }
 
+    private static String musicaPendente;
+
+    public static String caminhoMusicaDaFase(int fase, char parte) {
+        return String.format("/audio/musica/fase%02d_%c.wav", fase, parte);
+    }
+
+    /** Troca de trecho só quando o loop atual terminar (emenda musical). */
+    public static void trocarMusicaNoFimDoLoop(String novoCaminho) {
+        if (musicaAtual == null) {
+            tocarMusica(novoCaminho);
+            return;
+        }
+        if (novoCaminho.equals(caminhoMusicaAtual) || novoCaminho.equals(musicaPendente))
+            return;
+
+        musicaPendente = novoCaminho;
+        musicaAtual.setOnRepeat(() -> javafx.application.Platform.runLater(() -> {
+            if (musicaPendente != null) {
+                String proxima = musicaPendente;
+                musicaPendente = null;
+                tocarMusica(proxima);
+            }
+        }));
+    }
+
+    private static Duration posicaoPausada = Duration.ZERO;
+
+    public static void pausarMusica() {
+        if (musicaAtual == null)
+            return;
+        posicaoPausada = musicaAtual.getCurrentTime();
+        musicaAtual.pause();
+        musicaAtual.setMute(true); // garante silêncio mesmo se o pause() falhar
+    }
+
+    public static void retomarMusica() {
+        if (musicaAtual == null)
+            return;
+        musicaAtual.seek(posicaoPausada); // volta exatamente de onde parou
+        musicaAtual.setMute(false);
+        musicaAtual.play();
+    }
+
     /**
      * Toca uma musica (caminho dentro de resources) em loop infinito, parando
      * qualquer musica que já estivesse tocando.
      */
     public static void tocarMusica(String caminhoRecurso) {
+        posicaoPausada = Duration.ZERO;
         if (musicaAtual != null && caminhoRecurso.equals(caminhoMusicaAtual)) {
             aplicarVolumeMusica();
             return;
@@ -107,6 +151,7 @@ public final class AudioManager {
 
     public static void pararMusica() {
         if (musicaAtual != null) {
+            musicaPendente = null;
             musicaAtual.stop();
             musicaAtual.dispose();
             musicaAtual = null;

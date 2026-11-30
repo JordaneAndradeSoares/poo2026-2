@@ -8,6 +8,6 @@ package com.poo2026_2.model.zumbis;
 public class VibeCoder extends Zumbi {
 
     public VibeCoder(int linha) {
-        super(250, linha, VELOCIDADE_PADRAO * 1.1, DANO_PADRAO);
+        super(200, linha, VELOCIDADE_PADRAO * 1.1, DANO_PADRAO);
     }
 }
